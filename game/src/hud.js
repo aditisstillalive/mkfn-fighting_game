@@ -4,6 +4,7 @@
 import { FONT_DISPLAY, METER_MAX, VIEW } from './config.js';
 import { secondsLeft } from './match.js';
 import { INK, outlinedText, polygon, rgba, roundRect, shade } from './paint.js';
+import { STAGES } from './stages.js';
 
 const BAR = { y: 34, h: 30, inner: 56, outer: 548 };
 
@@ -93,6 +94,10 @@ function drawClock(ctx, match) {
   const text = match.mode === 'training' ? '∞' : String(secondsLeft(match));
   const urgent = match.mode !== 'training' && secondsLeft(match) <= 10;
   outlinedText(ctx, text, x, 52, { size: 42, font: FONT_DISPLAY, color: urgent ? '#ff7a5a' : '#ffffff', width: 6 });
+  if (match.mode !== 'training') {
+    const where = STAGES[match.stage]?.name ?? '';
+    outlinedText(ctx, `ROUND ${match.round}  ·  ${where}`, x, 116, { size: 14, color: '#e8dccf', width: 4 });
+  }
 }
 
 function drawMeter(ctx, fighter, side, time) {

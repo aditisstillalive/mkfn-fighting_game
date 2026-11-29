@@ -26,7 +26,7 @@ export const ROSTER = [
     airSpeed: 3.2,
     weapon: 'hammer',
     grip: 40,
-    body: { thigh: 42, shin: 42, torso: 60, neck: 8, head: 21, upperArm: 36, foreArm: 34, chest: 40, hip: 30, limb: 18 },
+    body: { thigh: 42, shin: 42, torso: 60, neck: 8, head: 21, upperArm: 36, foreArm: 34, chest: 54, hip: 40, limb: 20 },
     palette: { skin: '#c98a62', main: '#d0621f', dark: '#5b2a12', trim: '#f2c14e', cloth: '#3b2f2b', hair: '#7a3a1a', glow: '#ffb347', metal: '#8d8f96' },
     moves: {
       light: {

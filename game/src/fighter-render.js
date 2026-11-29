@@ -203,9 +203,19 @@ function drawFrontGear(ctx, f, sk, pal, time) {
   const s = sk.shoulder;
   const h = sk.hip;
   if (f.def.id === 'orrin') {
-    polygon(ctx, [[s[0] + 8, s[1] + 16], [s[0] + 22, s[1] + 18], [h[0] + 26, h[1] + 38], [h[0] + 4, h[1] + 42]], pal.cloth, INK, 4);
+    // A scorched leather smith's apron from chest to knee, with a brass ring at the strap.
+    const leather = mix(pal.dark, '#8a5a36', 0.55);
+    polygon(ctx, [[s[0] - 6, s[1] + 10], [s[0] + 24, s[1] + 12], [h[0] + 34, h[1] + 46], [h[0] - 12, h[1] + 50]], leather, INK, 4);
+    ctx.strokeStyle = shade(leather, -0.3);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(h[0] - 4, h[1] + 20);
+    ctx.lineTo(h[0] + 24, h[1] + 18);
+    ctx.stroke();
     ctx.fillStyle = pal.trim;
-    ctx.fillRect(h[0] + 8, h[1] + 4, 12, 6);
+    ctx.beginPath();
+    ctx.arc(s[0] + 9, s[1] + 14, 4, 0, Math.PI * 2);
+    ctx.fill();
   } else if (f.def.id === 'mosse') {
     polygon(ctx, [[s[0] - 14, s[1] - 2], [s[0] + 22, s[1] + 2], [h[0] + 22, h[1] - 6], [h[0] - 14, h[1] - 2]], pal.cloth, INK, 4);
     ctx.strokeStyle = pal.trim;
@@ -292,7 +302,7 @@ export function drawFighter(ctx, fighter, options = {}) {
   const pose = options.pose ?? poseFor(fighter);
   const sk = buildSkeleton(def, pose);
   const time = options.time ?? 0;
-  const flash = fighter.flash > 0 ? Math.min(1, fighter.flash / 6) * 0.38 : 0;
+  const flash = fighter.flash > 0 ? Math.min(1, fighter.flash / 6) * 0.3 : 0;
   const tint = (c) => (flash > 0 ? mix(c, '#ffffff', flash) : c);
   const base = def.palette;
   const pal = Object.fromEntries(Object.entries(base).map(([k, v]) => [k, tint(v)]));

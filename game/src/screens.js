@@ -271,7 +271,7 @@ export function drawResults(ctx, app, time) {
   const w = match.matchWinner;
   const winner = match.fighters[w];
   const loser = match.fighters[1 - w];
-  ctx.fillStyle = 'rgba(8,6,14,0.72)';
+  ctx.fillStyle = 'rgba(8,6,14,0.86)';
   ctx.fillRect(0, 0, VIEW.width, VIEW.height);
   const glow = winner.def.palette.glow;
   const g = ctx.createRadialGradient(320, 520, 20, 320, 520, 360);
