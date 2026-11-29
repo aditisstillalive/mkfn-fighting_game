@@ -41,13 +41,12 @@ function frac(f) {
 function coverScene(app, startMatch, stepFight) {
   const low = (f) => f.y > GROUND_Y - 30;
   const apart = (a, b, lo) => Math.abs(a.x - b.x) > lo && low(a) && low(b);
-  const tries = [
-    (e, a, b) => e.by === 0 && e.combo >= 2 && e.power >= 90 && apart(a, b, 150),
-    (e, a, b) => e.combo >= 2 && e.power >= 80 && apart(a, b, 140),
-    (e, a, b) => e.power >= 80 && apart(a, b, 120),
-  ];
+  // A heavy blow landing at weapon's length. Seed 4 plays out to Orrin's Anvil Drop catching Wren
+  // as a counter hit; the other seeds are there in case the rules change and it no longer does.
+  const tries = [(e, a, b) => e.power >= 80 && apart(a, b, 120)];
+  const seeds = [4, ...Array.from({ length: 40 }, (_, i) => i + 1)];
   for (const wanted of tries) {
-    for (let seed = 1; seed <= 60; seed += 1) {
+    for (const seed of seeds) {
       app.mode = 'versus';
       app.picks = [0, 1];
       app.stageIndex = 0;
@@ -65,7 +64,7 @@ function coverScene(app, startMatch, stepFight) {
         if (!hit || !wanted(hit, a, b)) return false;
         const fa = frac(a);
         const fb = frac(b);
-        return fa > 0.3 && fa < 0.85 && fb > 0.25 && fb < 0.8 && Math.abs(a.x - b.x) < 330 && match.timer < 52 * 60;
+        return fa > 0.3 && fa < 0.9 && fb > 0.2 && fb < 0.8 && Math.abs(a.x - b.x) < 330;
       });
       if (found) return;
     }

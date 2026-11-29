@@ -122,7 +122,7 @@ function drawMeter(ctx, fighter, side, time) {
 
 function drawCombo(ctx, match) {
   match.fighters.forEach((victim, i) => {
-    const show = victim.comboTaken >= 2 && (victim.state === 'hitstun' || victim.state === 'launched' || victim.stateFrame < 40);
+    const show = victim.comboTaken >= 2 && (victim.state === 'hitstun' || victim.state === 'launched' || (victim.state === 'down' && victim.stateFrame < 40));
     if (!show) return;
     const attackerSide = 1 - i;
     const x = attackerSide === 0 ? 70 : VIEW.width - 70;

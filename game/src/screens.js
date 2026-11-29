@@ -99,12 +99,13 @@ export function drawHowTo(ctx, app, time) {
     ['Cancels', 'A light or low that connects can cancel into Heavy or Special; Heavy cancels into Special.'],
     ['Surge', 'The meter fills as you hit and get hit. Full: press Heavy + Special for your super.'],
     ['Reach & recovery', 'Every move has its own reach and recovery. Make them whiff, then punish.'],
+    ['Dash', 'Double-tap forward to rush in; double-tap back to hop away, untouchable for its first frames.'],
     ['Rounds', '60 seconds a round, first to two rounds. On time, the higher health share wins.'],
     ['Extras', 'Esc pauses with move lists. M mutes. In training: Tab shows hitboxes, 1/2/3 sets the dummy.'],
   ];
   rules.forEach(([head, text], i) => {
-    outlinedText(ctx, head, 110, 376 + i * 42, { size: 18, align: 'left', color: '#ffd28a', width: 3 });
-    outlinedText(ctx, text, 300, 376 + i * 42, { size: 16, align: 'left', color: '#e6dde2', width: 3 });
+    outlinedText(ctx, head, 110, 374 + i * 38, { size: 18, align: 'left', color: '#ffd28a', width: 3 });
+    outlinedText(ctx, text, 300, 374 + i * 38, { size: 16, align: 'left', color: '#e6dde2', width: 3 });
   });
   const hover = button(app, VIEW.width / 2 - 120, 738, 240, 46, () => app.back());
   panel(ctx, VIEW.width / 2 - 120, 738, 240, 46, hover ? '#ffb35a' : '#4a3c44');

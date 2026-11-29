@@ -71,6 +71,7 @@ export function currentMove(fighter) {
 /** Frames of invulnerability: get-up, lying down, and any move's invuln window. */
 export function isInvulnerable(fighter) {
   if (fighter.state === 'down' || fighter.state === 'getup') return true;
+  if (fighter.state === 'dash' && fighter.dashDir < 0 && fighter.stateFrame <= DASH.back.invuln) return true;
   const move = currentMove(fighter);
   return Boolean(move && move.invuln && fighter.moveFrame >= move.invuln[0] && fighter.moveFrame <= move.invuln[1]);
 }
@@ -176,6 +177,14 @@ function stepGrounded(fighter, opponent, world) {
     world.events.push({ type: 'jump', side: fighter.side, x: fighter.x });
     return;
   }
+  if (pad.dash) {
+    fighter.dashDir = (pad.dash === 'right' ? 1 : -1) * fighter.facing;
+    pad.dash = null;
+    fighter.crouching = false;
+    setState(fighter, 'dash');
+    world.events.push({ type: 'jump', side: fighter.side, x: fighter.x });
+    return;
+  }
   const back = holdingBack(fighter);
   fighter.crouching = pad.held.down;
   let next = 'idle';
@@ -242,6 +251,7 @@ export function stepFighter(fighter, opponent, world, live) {
   else if (fighter.state === 'jump') {
     if (live) tryAttack(fighter, world);
   } else if (fighter.state === 'attack') stepAttack(fighter, world);
+  else if (fighter.state === 'dash') stepDash(fighter);
   else if (fighter.state === 'hitstun' || fighter.state === 'blockstun') {
     fighter.stun -= 1;
     if (fighter.stun <= 0 && fighter.grounded) setState(fighter, fighter.health <= 0 ? 'down' : fighter.crouching ? 'crouch' : 'idle');
@@ -259,8 +269,19 @@ export function stepFighter(fighter, opponent, world, live) {
   fighter.x += fighter.vx;
   fighter.x = Math.max(WALL_LEFT, Math.min(WALL_RIGHT, fighter.x));
   if (fighter.state === 'walk' && !fighter.pad.held.left && !fighter.pad.held.right) setState(fighter, 'idle');
+  fighter.pad.dash = null;
   fighter.pad.tick();
   easeHealthBars(fighter);
+}
+
+/** Forward dash closes ground fast; back-dash is shorter-ranged but slips hits for its first frames. */
+const DASH = { forward: { frames: 16, speed: 2.4 }, back: { frames: 18, speed: 2.7, invuln: 6 } };
+
+function stepDash(fighter) {
+  const kind = fighter.dashDir > 0 ? DASH.forward : DASH.back;
+  const base = fighter.dashDir > 0 ? fighter.def.walk : fighter.def.backWalk;
+  fighter.vx = fighter.facing * fighter.dashDir * base * kind.speed * (1 - fighter.stateFrame / (kind.frames + 6));
+  if (fighter.stateFrame >= kind.frames) setState(fighter, 'idle');
 }
 
 /** The health bar shows the hit at once; the pale "lag" chunk drains after a beat. */

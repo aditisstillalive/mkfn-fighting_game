@@ -12,6 +12,8 @@ export const POSES = {
   walkA: { ...IDLE, legF: [38, 14], legB: [-32, -22], armB: [5, 85] },
   walkB: { ...IDLE, legF: [6, -14], legB: [-4, -2], armB: [28, 100] },
   crouch: CROUCH,
+  dashForward: { ...IDLE, t: 26, h: 8, legF: [48, 18], legB: [-44, -36], armB: [-30, 20] },
+  dashBack: { ...IDLE, t: -14, h: -6, legF: [36, 20], legB: [-10, -6], armF: [70, 140] },
   jump: { t: 2, h: 0, armF: [100, 145], armB: [60, 125], legF: [76, -8], legB: [24, -44] },
   fall: { t: 4, h: 4, armF: [80, 130], armB: [50, 120], legF: [40, 12], legB: [-12, -24] },
   block: { t: -6, h: -8, armF: [62, 168], armB: [44, 152], legF: [30, 6], legB: [-32, -20] },
@@ -125,6 +127,7 @@ export function poseFor(fighter) {
     const phase = (Math.sin(fighter.walkPhase) + 1) / 2;
     return blendPoses(POSES.walkA, POSES.walkB, phase);
   }
+  if (s === 'dash') return fighter.dashDir > 0 ? POSES.dashForward : POSES.dashBack;
   if (s === 'crouch') return CROUCH;
   if (s === 'jump') return fighter.vy < 2 ? POSES.jump : blendPoses(POSES.jump, POSES.fall, Math.min(1, (fighter.vy - 2) / 8));
   if (s === 'block') return fighter.crouching ? POSES.crouchBlock : POSES.block;

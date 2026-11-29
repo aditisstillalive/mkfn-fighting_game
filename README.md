@@ -38,6 +38,7 @@ Saltglass Pier at dusk, the Kilnworks Foundry, and Lantern Terrace above Cinder 
 | Throw | F + G | Light + Heavy |
 | Super (full Surge meter) | G + H | Heavy + Special |
 
+Double-tap forward to dash in, back to back-dash (briefly untouchable).
 Hold away from your opponent to block: stand for overheads, crouch for lows. Lights cancel into heavy
 or special on contact; heavy cancels into special. Esc pauses (with move lists), M mutes. Menus work
 with the mouse too. Modes: Versus, vs CPU, and Training (hitboxes, reach rulers, frame data; Tab
@@ -60,6 +61,7 @@ node serve.ts          # then open http://localhost:8080
 | File | Job |
 | --- | --- |
 | `main.js` | Boot, app state, the fixed 60 fps loop, menu input |
+| `viewport.js` | Canvas sizing, letterbox and mouse mapping |
 | `config.js` | Every tunable: view, floor, walls, rules, keys, feel numbers |
 | `input.js` | Keyboard and mouse to pads, with the input buffer |
 | `roster.js` | The four fighters and their frame data |

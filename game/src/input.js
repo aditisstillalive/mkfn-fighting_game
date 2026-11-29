@@ -4,16 +4,22 @@
 // knows who is playing it.
 import { INPUT_BUFFER, KEYS } from './config.js';
 
-const BUTTONS = ['light', 'heavy', 'special', 'up'];
+const BUTTONS = ['light', 'heavy', 'special', 'up', 'left', 'right'];
 const NEVER = 9999;
+/** Two taps of a direction within this many frames is a dash. */
+const DASH_WINDOW = 12;
 
 /** A fresh pad: nothing held, every button pressed "never". */
 export function createPad() {
   const pad = {
     held: { left: false, right: false, up: false, down: false, light: false, heavy: false, special: false },
-    age: { light: NEVER, heavy: NEVER, special: NEVER, up: NEVER },
+    age: { light: NEVER, heavy: NEVER, special: NEVER, up: NEVER, left: NEVER, right: NEVER },
+    /** 'left' or 'right' when that direction was just double-tapped; the fighter clears it. */
+    dash: null,
     press(button) {
-      if (button in pad.age) pad.age[button] = 0;
+      if (!(button in pad.age)) return;
+      if ((button === 'left' || button === 'right') && pad.age[button] > 0 && pad.age[button] <= DASH_WINDOW) pad.dash = button;
+      pad.age[button] = 0;
     },
     /** Called once per simulation frame, after the fighter has read the pad. */
     tick() {
@@ -29,6 +35,7 @@ export function createPad() {
     clear() {
       for (const key of Object.keys(pad.held)) pad.held[key] = false;
       for (const button of BUTTONS) pad.age[button] = NEVER;
+      pad.dash = null;
     },
   };
   return pad;

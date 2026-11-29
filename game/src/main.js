@@ -19,8 +19,10 @@ import { createViewport } from './viewport.js';
 const viewport = createViewport(document.getElementById('game'));
 const status = document.getElementById('status');
 const keyboard = createKeyboard(viewport.canvas, viewport.toLogical);
-const seedParam = Number.parseInt(new URLSearchParams(window.location.search).get('seed') ?? '', 10);
-const random = createRandom(Number.isInteger(seedParam) ? seedParam : Date.now());
+const params = new URLSearchParams(window.location.search);
+const seedParam = Number.parseInt(params.get('seed') ?? '', 10);
+// Screenshot scenes always use seed 1 unless told otherwise, so they come out the same every time.
+const random = createRandom(Number.isInteger(seedParam) ? seedParam : params.get('shot') ? 1 : Date.now());
 
 export const app = {
   screen: 'title', mode: 'versus', titleIndex: 0, resultIndex: 0,
@@ -227,12 +229,15 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-const shot = new URLSearchParams(window.location.search).get('shot');
+const shot = params.get('shot');
 if (shot) {
-  stageShot(shot, { app, startMatch, stepFight });
-  render();
-  render();
-  window.__shotReady = true;
+  // Staged on the first frame rather than during page load, so the page finishes loading first.
+  requestAnimationFrame(() => {
+    stageShot(shot, { app, startMatch, stepFight });
+    render();
+    render();
+    window.__shotReady = true;
+  });
 } else {
   app.say('Saltglass Duel. Choose a mode.');
   requestAnimationFrame(frame);

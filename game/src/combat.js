@@ -141,7 +141,7 @@ function contact(world, attacker, defender, spec, at, fromX, isProjectile) {
 }
 
 function throwable(defender) {
-  return defender.grounded && ['idle', 'walk', 'crouch', 'block', 'attack'].includes(defender.state) && !isInvulnerable(defender);
+  return defender.grounded && ['idle', 'walk', 'crouch', 'block', 'attack', 'dash'].includes(defender.state) && !isInvulnerable(defender);
 }
 
 /** The attacker's live hitbox, its move and the defender's body, when they touch; else null. */
