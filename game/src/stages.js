@@ -169,9 +169,10 @@ function paintKiln(ctx) {
 
 function animateKiln(ctx, time) {
   for (const [i, x] of [200, 640, 1080].entries()) {
-    const flicker = 0.32 + Math.sin(time * 0.11 + i * 2.1) * 0.05 + Math.sin(time * 0.37 + i) * 0.03;
-    glow(ctx, x, 520, 170, '#ff7a2a', flicker);
-    ctx.fillStyle = rgba('#ff9a3a', 0.55 + flicker * 0.3);
+    // Kept a deep, dim red so the fire never competes with the fighters standing in front of it.
+    const flicker = 0.16 + Math.sin(time * 0.11 + i * 2.1) * 0.03 + Math.sin(time * 0.37 + i) * 0.02;
+    glow(ctx, x, 500, 150, '#d0441a', flicker);
+    ctx.fillStyle = rgba('#a8381a', 0.32 + flicker * 0.5);
     ctx.beginPath();
     ctx.moveTo(x - 60, 600);
     ctx.lineTo(x - 60, 440);

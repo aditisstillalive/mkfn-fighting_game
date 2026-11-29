@@ -54,7 +54,18 @@ function drawEmblem(ctx, fighter, x, y) {
 
 function drawNamePlate(ctx, match, fighter, side) {
   const nameX = side === 0 ? 92 : VIEW.width - 92;
-  outlinedText(ctx, fighter.def.name, nameX, BAR.y + BAR.h + 26, { size: 22, align: side === 0 ? 'left' : 'right', width: 5 });
+  const who = side === 0 ? 'P1' : match.mode === 'cpu' ? 'CPU' : match.mode === 'training' ? 'DUMMY' : 'P2';
+  const tagW = who.length * 11 + 16;
+  const tagX = side === 0 ? nameX : nameX - tagW;
+  roundRect(ctx, tagX, BAR.y + BAR.h + 14, tagW, 24, 6);
+  ctx.fillStyle = side === 0 ? '#ff8a4c' : '#5ab8ff';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+  outlinedText(ctx, who, tagX + tagW / 2, BAR.y + BAR.h + 27, { size: 15, width: 3 });
+  const textX = side === 0 ? nameX + tagW + 10 : nameX - tagW - 10;
+  outlinedText(ctx, fighter.def.name, textX, BAR.y + BAR.h + 26, { size: 22, align: side === 0 ? 'left' : 'right', width: 5 });
   const emblemX = side === 0 ? 42 : VIEW.width - 42;
   drawEmblem(ctx, fighter, emblemX, BAR.y + BAR.h + 12);
   for (let i = 0; i < 2; i += 1) {

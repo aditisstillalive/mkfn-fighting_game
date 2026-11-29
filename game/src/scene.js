@@ -174,6 +174,12 @@ function updateCamera(match) {
   return c;
 }
 
+/** Training's key reminder under the clock. */
+export function drawTrainingHint(ctx, training) {
+  const text = `Dummy: ${training.dummy.toUpperCase()}  (1 stand · 2 block · 3 crouch)   ·   Tab hitboxes   ·   Esc menu`;
+  outlinedText(ctx, text, VIEW.width / 2, 116, { size: 14, color: '#e9e2e6', width: 3 });
+}
+
 /** One full frame of the fight. */
 export function drawMatch(ctx, match, time, options = {}) {
   ctx.save();

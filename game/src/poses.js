@@ -3,7 +3,6 @@
 // fighter's front (0 hangs down, 90 points forward, 180 points up, -90 points back). The torso
 // leans from upright (+ forward). `w` is the weapon's angle; left out, the weapon follows the
 // forearm by the fighter's grip. The renderer stands the lowest joint on the fighter's feet line.
-import { moveTotal } from './roster.js';
 
 const IDLE = { t: 6, h: 0, armF: [40, 115], armB: [15, 95], legF: [28, 4], legB: [-22, -14] };
 const CROUCH = { t: 20, h: -6, armF: [50, 125], armB: [30, 110], legF: [84, -24], legB: [12, -70] };
@@ -138,8 +137,4 @@ export function poseFor(fighter) {
   if (s === 'lose') return blendPoses(POSES.hit, POSES.lose, Math.min(1, fighter.stateFrame / 20));
   const breathe = Math.sin(fighter.stateFrame * 0.08) * 0.5 + 0.5;
   return blendPoses(IDLE, { ...IDLE, t: IDLE.t + 3, armF: [IDLE.armF[0] + 4, IDLE.armF[1] + 4] }, breathe);
-}
-
-export function moveProgress(move, frame) {
-  return frame / moveTotal(move);
 }

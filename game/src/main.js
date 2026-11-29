@@ -2,7 +2,7 @@
 // clicks into menu actions, advances the fight in fixed 60 fps steps (input -> pads -> match ->
 // sparks and sound) and paints the current screen, letterboxed to the window.
 // ?shot=cover|select|training|result stages a scene for a screenshot instead of running the loop.
-import { STEP, VIEW } from './config.js';
+import { STEP } from './config.js';
 import { playEvents, toggleMute, unlockAudio } from './audio.js';
 import { createCpu, driveCpu, driveDummy } from './cpu.js';
 import { createEffects, spawnEffects, updateEffects } from './effects.js';
@@ -10,34 +10,15 @@ import { createKeyboard, createPad, feedPadFromKeyboard, menuAction } from './in
 import { createMatch, stepMatch } from './match.js';
 import { createRandom } from './paint.js';
 import { ROSTER } from './roster.js';
-import { drawMatch } from './scene.js';
+import { drawMatch, drawTrainingHint } from './scene.js';
 import { TITLE_ITEMS, drawHowTo, drawPause, drawResults, drawSelect, drawStageSelect, drawTitle } from './screens.js';
 import { STAGES } from './stages.js';
 import { stageShot } from './shots.js';
+import { createViewport } from './viewport.js';
 
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
+const viewport = createViewport(document.getElementById('game'));
 const status = document.getElementById('status');
-let layout = { scale: 1, ox: 0, oy: 0 };
-
-function resize() {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.round(window.innerWidth * dpr);
-  canvas.height = Math.round(window.innerHeight * dpr);
-  const scale = Math.min(canvas.width / VIEW.width, canvas.height / VIEW.height);
-  layout = { scale, ox: (canvas.width - VIEW.width * scale) / 2, oy: (canvas.height - VIEW.height * scale) / 2, dpr };
-}
-
-function toLogical(event) {
-  const rect = canvas.getBoundingClientRect();
-  const dpr = layout.dpr || 1;
-  return {
-    x: ((event.clientX - rect.left) * dpr - layout.ox) / layout.scale,
-    y: ((event.clientY - rect.top) * dpr - layout.oy) / layout.scale,
-  };
-}
-
-const keyboard = createKeyboard(canvas, toLogical);
+const keyboard = createKeyboard(viewport.canvas, viewport.toLogical);
 const seedParam = Number.parseInt(new URLSearchParams(window.location.search).get('seed') ?? '', 10);
 const random = createRandom(Number.isInteger(seedParam) ? seedParam : Date.now());
 
@@ -206,14 +187,7 @@ function handleClick(click) {
 
 /** Paint the current screen into the logical 1280x800 view. */
 export function render() {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = '#07050a';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.setTransform(layout.scale, 0, 0, layout.scale, layout.ox, layout.oy);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, 0, VIEW.width, VIEW.height);
-  ctx.clip();
+  const ctx = viewport.beginFrame();
   app.buttons = [];
   const t = app.time;
   if (app.screen === 'title') drawTitle(ctx, app, t);
@@ -222,19 +196,11 @@ export function render() {
   else if (app.screen === 'stage') drawStageSelect(ctx, app, t);
   else if (app.match) {
     drawMatch(ctx, app.match, t, { effects: app.effects, training: app.mode === 'training' && app.training.boxes ? app.training : null });
-    if (app.mode === 'training') drawTrainingHint(ctx);
+    if (app.mode === 'training') drawTrainingHint(ctx, app.training);
     if (app.screen === 'pause') drawPause(ctx, app);
     if (app.screen === 'results') drawResults(ctx, app, t);
   }
-  ctx.restore();
-}
-
-function drawTrainingHint(ctx2) {
-  const d = app.training.dummy;
-  ctx2.font = 'bold 14px "Trebuchet MS", sans-serif';
-  ctx2.textAlign = 'center';
-  ctx2.fillStyle = 'rgba(255,255,255,0.8)';
-  ctx2.fillText(`Dummy: ${d.toUpperCase()}  (1 stand · 2 block · 3 crouch)   ·   Tab hitboxes   ·   Esc menu`, VIEW.width / 2, 116);
+  viewport.endFrame();
 }
 
 let last = 0;
@@ -265,8 +231,6 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-resize();
-window.addEventListener('resize', () => { resize(); render(); });
 const shot = new URLSearchParams(window.location.search).get('shot');
 if (shot) {
   stageShot(shot, { app, startMatch, stepFight });
