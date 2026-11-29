@@ -188,24 +188,27 @@ export function drawSelect(ctx, app, time) {
     outlinedText(ctx, def.name.split(' ')[0], x + cardW / 2, y + h - 30, { size: 24, font: FONT_DISPLAY, color: shade(def.palette.glow, 0.1), width: 5 });
     outlinedText(ctx, def.name.split(' ')[1], x + cardW / 2, y + h - 10, { size: 12, color: '#cfc4ca', width: 3 });
     if (p1) tag(ctx, x + 12, y + 12, app.locked[0] ? 'P1 ✓' : 'P1', '#ff8a4c');
-    if (p2) tag(ctx, x + cardW - 72, y + 12, app.locked[1] ? (app.mode === 'cpu' ? 'CPU ✓' : 'P2 ✓') : app.mode === 'cpu' ? 'CPU' : 'P2', '#5ab8ff');
+    const other = app.mode === 'cpu' ? 'CPU' : app.mode === 'training' ? 'DUMMY' : 'P2';
+    if (p2) tag(ctx, x + cardW - 72, y + 12, app.locked[1] ? `${other} ✓` : other, '#5ab8ff', other.length > 3 ? 84 : 60);
   });
   drawFighterSheet(ctx, ROSTER[app.cursor[0]], 40, 384, 590, 0, app.locked[0]);
   drawFighterSheet(ctx, ROSTER[app.cursor[1]], 650, 384, 590, 1, app.locked[1]);
-  const hint = app.mode === 'cpu'
-    ? (app.locked[0] ? 'Now pick the CPU\'s warden with A/D and F' : 'A/D to choose · F to lock · G to go back · or click a card')
+  const opponent = app.mode === 'cpu' ? 'the CPU\'s' : 'the dummy\'s';
+  const hint = app.mode !== 'versus'
+    ? (app.locked[0] ? `Now pick ${opponent} warden with A/D and F` : 'A/D to choose · F to lock · G to go back · or click a card')
     : 'P1: A/D then F    ·    P2: ←/→ then comma    ·    or click a card (right-click for P2)';
   outlinedText(ctx, hint, VIEW.width / 2, VIEW.height - 40, { size: 16, color: '#e3d6dc', width: 4 });
 }
 
-function tag(ctx, x, y, text, color) {
-  roundRect(ctx, x, y, 60, 30, 8);
+function tag(ctx, x, y, text, color, w = 60) {
+  const left = x + 60 - w;
+  roundRect(ctx, left, y, w, 30, 8);
   ctx.fillStyle = color;
   ctx.fill();
   ctx.lineWidth = 3;
   ctx.strokeStyle = INK;
   ctx.stroke();
-  outlinedText(ctx, text, x + 30, y + 16, { size: 16, width: 3 });
+  outlinedText(ctx, text, left + w / 2, y + 16, { size: 16, width: 3 });
 }
 
 export function drawStageSelect(ctx, app, time) {
@@ -249,7 +252,7 @@ function moveListColumn(ctx, def, x, y) {
 }
 
 export function drawPause(ctx, app) {
-  ctx.fillStyle = 'rgba(8,6,14,0.78)';
+  ctx.fillStyle = 'rgba(8,6,14,0.92)';
   ctx.fillRect(0, 0, VIEW.width, VIEW.height);
   outlinedText(ctx, 'PAUSED', VIEW.width / 2, 90, { size: 56, font: FONT_DISPLAY, color: '#f3e6c8', width: 8 });
   const [a, b] = app.match.fighters;

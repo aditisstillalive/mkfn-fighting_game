@@ -64,10 +64,6 @@ function lockFighter(p) {
   app.locked[p] = true;
   app.picks[p] = app.cursor[p];
   app.sounds.push({ type: 'menu', ok: true });
-  if (app.mode === 'training' && p === 0 && !app.locked[1]) {
-    app.locked[1] = true;
-    app.picks[1] = app.cursor[1];
-  }
   if (app.locked[0] && app.locked[1]) {
     app.screen = 'stage';
     app.say(`${ROSTER[app.picks[0]].name} versus ${ROSTER[app.picks[1]].name}. Choose a stage.`);
