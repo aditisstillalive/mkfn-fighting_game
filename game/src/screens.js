@@ -32,10 +32,10 @@ function panel(ctx, x, y, w, h, edge = '#5a4a52', fill = 'rgba(16,11,16,0.86)') 
 }
 
 /** A fighter standing for a menu: a stand-in body at (x, feet y) facing `facing`. */
-function menuFighter(def, x, y, facing, scale, pose = 'idle', time = 0) {
+function menuFighter(def, x, y, facing, scale) {
   return {
-    def, x, y, facing, vx: 0, flash: 0, state: 'menu', stateFrame: time, grounded: true,
-    trail: [], _pose: POSES[pose],
+    def, x, y, facing, vx: 0, flash: 0, state: 'menu', stateFrame: 0, grounded: true,
+    trail: [],
     scale,
   };
 }
