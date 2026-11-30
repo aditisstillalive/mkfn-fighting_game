@@ -19,7 +19,7 @@ export const ROSTER = [
     name: 'ORRIN KILNWARD',
     title: 'Warden of the Kilns',
     blurb: 'Swings a glass-forge hammer. Slow, armoured, every hit hurts.',
-    health: 1100,
+    health: 1040,
     walk: 2.6,
     backWalk: 2.1,
     jump: -15.5,
@@ -31,19 +31,19 @@ export const ROSTER = [
     moves: {
       light: {
         name: 'Haft Jab', input: 'LIGHT', level: 'mid', startup: 7, active: 3, recovery: 12, damage: 55,
-        hitbox: { x: 30, y: -150, w: 72, h: 50 }, hitstun: 18, blockstun: 12, hitstop: 6, knockback: 5,
+        hitbox: { x: 30, y: -150, w: 72, h: 50 }, hitstun: 23, blockstun: 12, hitstop: 6, knockback: 5,
         poses: ['hJabWind', 'hJab'], sfx: 'light',
       },
       heavy: {
-        name: 'Anvil Drop', input: 'HEAVY', level: 'high', startup: 19, active: 4, recovery: 26, damage: 135,
-        hitbox: { x: 40, y: -215, w: 98, h: 215 }, hitstun: 26, blockstun: 18, hitstop: 12, knockback: 9,
-        knockdown: true, armor: [9, 17], poses: ['hSlamWind', 'hSlam'], sfx: 'heavy', trail: true, shake: 9,
+        name: 'Anvil Drop', input: 'HEAVY', level: 'high', startup: 18, active: 4, recovery: 26, damage: 118,
+        hitbox: { x: 40, y: -215, w: 98, h: 215 }, hitstun: 30, blockstun: 18, hitstop: 12, knockback: 9,
+        armor: [9, 16], poses: ['hSlamWind', 'hSlam'], sfx: 'heavy', trail: true, shake: 9,
         note: 'Overhead: crouching will not stop it. Armoured while winding up.',
       },
       low: {
         name: 'Ash Sweep', input: 'DOWN + LIGHT', level: 'low', startup: 10, active: 4, recovery: 21, damage: 70,
-        hitbox: { x: 20, y: -44, w: 102, h: 44 }, hitstun: 20, blockstun: 12, hitstop: 7, knockback: 6,
-        knockdown: true, crouch: true, poses: ['hSweepWind', 'hSweep'], sfx: 'light', trail: true,
+        hitbox: { x: 20, y: -44, w: 102, h: 44 }, hitstun: 24, blockstun: 12, hitstop: 7, knockback: 6,
+        crouch: true, poses: ['hSweepWind', 'hSweep'], sfx: 'light', trail: true,
       },
       air: {
         name: 'Falling Mallet', input: 'LIGHT / HEAVY in air', level: 'high', startup: 9, active: 7, recovery: 10, damage: 85,
@@ -53,7 +53,7 @@ export const ROSTER = [
       special: {
         name: 'Kiln Charge', input: 'SPECIAL', level: 'mid', startup: 14, active: 10, recovery: 26, damage: 100,
         hitbox: { x: 18, y: -178, w: 62, h: 130 }, hitstun: 24, blockstun: 16, hitstop: 10, knockback: 12,
-        knockdown: true, armor: [4, 16], lunge: [6, 22, 9.5], chip: true, poses: ['hChargeWind', 'hCharge'], sfx: 'heavy', shake: 6,
+        knockdown: true, armor: [6, 14], lunge: [6, 22, 9.5], chip: true, poses: ['hChargeWind', 'hCharge'], sfx: 'heavy', shake: 6,
         note: 'Shoulder rush that walks through one hit.',
       },
       super: {
@@ -69,7 +69,7 @@ export const ROSTER = [
     name: 'WREN SALTVEIL',
     title: 'Needle of the Tideglass Guild',
     blurb: 'A fencer with a spun-glass blade. Long, thin pokes and the fastest feet.',
-    health: 960,
+    health: 1000,
     walk: 4.6,
     backWalk: 3.8,
     jump: -17.5,
@@ -85,7 +85,7 @@ export const ROSTER = [
         poses: ['rJabWind', 'rJab'], sfx: 'light', trail: true,
       },
       heavy: {
-        name: 'Long Lunge', input: 'HEAVY', level: 'mid', startup: 12, active: 4, recovery: 25, damage: 100,
+        name: 'Long Lunge', input: 'HEAVY', level: 'mid', startup: 12, active: 4, recovery: 25, damage: 108,
         hitbox: { x: 40, y: -145, w: 140, h: 40 }, hitstun: 22, blockstun: 14, hitstop: 9, knockback: 9,
         lunge: [4, 16, 6.5], poses: ['rLungeWind', 'rLunge'], sfx: 'heavy', trail: true,
         note: 'The longest single poke on the coast, and the longest to recover.',
@@ -120,7 +120,7 @@ export const ROSTER = [
     title: 'Ferryman of the Drowned Steps',
     blurb: 'Fights with a brass-shod oar. Owns the far range and sends the tide at you.',
     health: 1000,
-    walk: 3.2,
+    walk: 3.0,
     backWalk: 2.7,
     jump: -16.5,
     airSpeed: 3.6,
@@ -130,20 +130,20 @@ export const ROSTER = [
     palette: { skin: '#a8754f', main: '#4f8a3c', dark: '#24401f', trim: '#c9a55a', cloth: '#5b4a33', hair: '#3a2c1e', glow: '#7fe0c9', metal: '#c9a55a' },
     moves: {
       light: {
-        name: 'Oar Poke', input: 'LIGHT', level: 'mid', startup: 8, active: 3, recovery: 14, damage: 48,
-        hitbox: { x: 50, y: -140, w: 104, h: 40 }, hitstun: 16, blockstun: 11, hitstop: 6, knockback: 6,
+        name: 'Oar Poke', input: 'LIGHT', level: 'mid', startup: 9, active: 3, recovery: 18, damage: 40,
+        hitbox: { x: 50, y: -140, w: 104, h: 40 }, hitstun: 23, blockstun: 11, hitstop: 6, knockback: 6,
         poses: ['oPokeWind', 'oPoke'], sfx: 'light',
       },
       heavy: {
-        name: 'Broad Stroke', input: 'HEAVY', level: 'mid', startup: 17, active: 5, recovery: 27, damage: 115,
+        name: 'Broad Stroke', input: 'HEAVY', level: 'mid', startup: 17, active: 5, recovery: 31, damage: 98,
         hitbox: { x: 0, y: -205, w: 204, h: 120 }, hitstun: 24, blockstun: 16, hitstop: 10, knockback: 13,
         poses: ['oStrokeWind', 'oStroke'], sfx: 'heavy', trail: true, shake: 5,
         note: 'A wide arc that also catches jumpers.',
       },
       low: {
-        name: 'Keel Trip', input: 'DOWN + LIGHT', level: 'low', startup: 11, active: 4, recovery: 21, damage: 62,
-        hitbox: { x: 40, y: -40, w: 140, h: 40 }, hitstun: 20, blockstun: 12, hitstop: 7, knockback: 5,
-        knockdown: true, crouch: true, poses: ['oTripWind', 'oTrip'], sfx: 'light', trail: true,
+        name: 'Keel Trip', input: 'DOWN + LIGHT', level: 'low', startup: 11, active: 4, recovery: 21, damage: 52,
+        hitbox: { x: 40, y: -40, w: 140, h: 40 }, hitstun: 25, blockstun: 12, hitstop: 7, knockback: 5,
+        crouch: true, poses: ['oTripWind', 'oTrip'], sfx: 'light', trail: true,
       },
       air: {
         name: 'Tiller Swing', input: 'LIGHT / HEAVY in air', level: 'high', startup: 9, active: 6, recovery: 12, damage: 72,
@@ -151,8 +151,8 @@ export const ROSTER = [
         poses: ['oAirWind', 'oAir'], sfx: 'heavy', trail: true,
       },
       special: {
-        name: 'Undertow', input: 'SPECIAL', level: 'mid', startup: 18, active: 2, recovery: 30, damage: 70,
-        hitbox: null, projectile: { art: 'wave', speed: 7, w: 64, h: 74, life: 120, damage: 70, hitstun: 20, blockstun: 14, hitstop: 7, knockback: 7, chip: true },
+        name: 'Undertow', input: 'SPECIAL', level: 'mid', startup: 18, active: 2, recovery: 30, damage: 70, cancels: [],
+        hitbox: null, projectile: { art: 'wave', speed: 7, w: 64, h: 74, life: 120, damage: 70, hitstun: 16, blockstun: 14, hitstop: 7, knockback: 7, chip: true },
         poses: ['oCastWind', 'oCast'], sfx: 'cast',
         note: 'A rolling wave along the ground. Jump it or block it.',
       },
@@ -170,8 +170,8 @@ export const ROSTER = [
     name: 'SABLE VANT',
     title: 'Lamplighter of Cinder Row',
     blurb: 'Spark-charged gauntlets. Tiny reach, frightening speed, lives up close.',
-    health: 950,
-    walk: 4.2,
+    health: 1000,
+    walk: 4.5,
     backWalk: 3.4,
     jump: -17,
     airSpeed: 4.6,
@@ -181,7 +181,7 @@ export const ROSTER = [
     palette: { skin: '#8d5a45', main: '#7b3fb0', dark: '#2e1745', trim: '#ff6ad5', cloth: '#1f1a2b', hair: '#1a1022', glow: '#ff7af0', metal: '#ffd36e' },
     moves: {
       light: {
-        name: 'Spark Jab', input: 'LIGHT', level: 'mid', startup: 4, active: 2, recovery: 8, damage: 35,
+        name: 'Spark Jab', input: 'LIGHT', level: 'mid', startup: 4, active: 2, recovery: 8, damage: 40,
         hitbox: { x: 22, y: -136, w: 58, h: 36 }, hitstun: 15, blockstun: 10, hitstop: 5, knockback: 4,
         poses: ['sJabWind', 'sJab'], sfx: 'light',
       },
@@ -204,7 +204,7 @@ export const ROSTER = [
       special: {
         name: 'Arc Rush', input: 'SPECIAL', level: 'mid', startup: 9, active: 12, recovery: 18, damage: 80,
         hitbox: { x: 18, y: -155, w: 64, h: 75 }, hitstun: 22, blockstun: 13, hitstop: 9, knockback: 10,
-        lunge: [4, 20, 12], chip: true, poses: ['sRushWind', 'sRush'], sfx: 'heavy', trail: true,
+        lunge: [4, 20, 13.5], chip: true, poses: ['sRushWind', 'sRush'], sfx: 'heavy', trail: true,
         note: 'Crosses half the stage in a blink.',
       },
       super: {

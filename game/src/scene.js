@@ -2,7 +2,7 @@
 // the super flash, then the HUD. In training it also overlays hurtboxes, live hitboxes, each
 // move's reach marker and the last move's frame data.
 import { CAMERA, GROUND_Y, VIEW } from './config.js';
-import { activeHitbox, hitboxRect, projectileRect } from './combat.js';
+import { hitboxRect, projectileRect } from './combat.js';
 import { drawEffects } from './effects.js';
 import { drawFighter } from './fighter-render.js';
 import { currentMove, hurtbox } from './fighter.js';
@@ -83,7 +83,8 @@ function drawBoxes(ctx, match) {
     ctx.strokeRect(hb.x, hb.y, hb.w, hb.h);
     const move = currentMove(f);
     if (move && move.hitbox) {
-      const live = activeHitbox(f) !== null;
+      // Bright for the move's whole active window, even after it has already connected.
+      const live = f.moveFrame >= move.startup && f.moveFrame < move.startup + move.active;
       const box = hitboxRect(f, move.hitbox);
       ctx.fillStyle = live ? 'rgba(255,70,60,0.45)' : 'rgba(255,70,60,0.12)';
       ctx.strokeStyle = live ? 'rgba(255,120,100,1)' : 'rgba(255,120,100,0.5)';

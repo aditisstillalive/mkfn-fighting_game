@@ -171,7 +171,8 @@ export function drawHud(ctx, match, time) {
   match.fighters.forEach((f, side) => drawHealthBar(ctx, f, side, time));
   match.fighters.forEach((f, side) => drawNamePlate(ctx, match, f, side));
   drawClock(ctx, match);
-  match.fighters.forEach((f, side) => drawMeter(ctx, f, side, time));
+  // Training keeps both meters full, so it shows no meters and leaves the floor to the reach rulers.
+  if (match.mode !== 'training') match.fighters.forEach((f, side) => drawMeter(ctx, f, side, time));
   drawCombo(ctx, match);
   drawBanners(ctx, match);
 }

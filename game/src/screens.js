@@ -184,7 +184,9 @@ export function drawSelect(ctx, app, time) {
     roundRect(ctx, x, y, cardW, h, 16);
     ctx.clip();
     const pose = app.locked[0] && p1 ? 'win' : app.locked[1] && p2 ? 'win' : 'idle';
-    paintFighter(ctx, menuFighter(def, x + cardW / 2, y + h - 52, i < 2 ? 1 : -1, 0.98), time + i * 20, pose);
+    // Smaller and set back from the facing side, so hammer, blade and oar all stay inside the card.
+    const facing = i < 2 ? 1 : -1;
+    paintFighter(ctx, menuFighter(def, x + cardW / 2 - facing * 34, y + h - 54, facing, 0.64), time + i * 20, pose);
     ctx.restore();
     outlinedText(ctx, def.name.split(' ')[0], x + cardW / 2, y + h - 30, { size: 24, font: FONT_DISPLAY, color: shade(def.palette.glow, 0.1), width: 5 });
     outlinedText(ctx, def.name.split(' ')[1], x + cardW / 2, y + h - 10, { size: 12, color: '#cfc4ca', width: 3 });
@@ -252,6 +254,8 @@ function moveListColumn(ctx, def, x, y) {
   });
 }
 
+export const PAUSE_ITEMS = ['RESUME', 'FIGHTER SELECT', 'TITLE'];
+
 export function drawPause(ctx, app) {
   ctx.fillStyle = 'rgba(8,6,14,0.92)';
   ctx.fillRect(0, 0, VIEW.width, VIEW.height);
@@ -259,14 +263,15 @@ export function drawPause(ctx, app) {
   const [a, b] = app.match.fighters;
   moveListColumn(ctx, a.def, 120, 190);
   moveListColumn(ctx, b.def, 700, 190);
-  const items = [['RESUME', () => app.resume()], ['FIGHTER SELECT', () => app.toSelect()], ['TITLE', () => app.toTitle()]];
-  items.forEach(([label, fn], i) => {
+  PAUSE_ITEMS.forEach((label, i) => {
     const x = VIEW.width / 2 - 470 + i * 330;
-    const hover = button(app, x, 640, 280, 56, fn);
-    panel(ctx, x, 640, 280, 56, hover ? '#ffb35a' : '#4a3c44');
-    outlinedText(ctx, label, x + 140, 668, { size: 22, font: FONT_DISPLAY, width: 4 });
+    const hover = button(app, x, 640, 280, 56, () => app.choosePause(i));
+    if (hover) app.pauseIndex = i;
+    const on = app.pauseIndex === i;
+    panel(ctx, x, 640, 280, 56, on ? '#ffb35a' : '#4a3c44', on ? 'rgba(60,30,20,0.92)' : 'rgba(16,11,16,0.86)');
+    outlinedText(ctx, label, x + 140, 668, { size: 22, font: FONT_DISPLAY, color: on ? '#ffd28a' : '#ffffff', width: 4 });
   });
-  outlinedText(ctx, 'Esc to resume · M to mute', VIEW.width / 2, 740, { size: 16, color: '#cfc4ca', width: 3 });
+  outlinedText(ctx, 'A/D or ←/→ to choose · F or Enter to confirm · Esc to resume · M to mute', VIEW.width / 2, 740, { size: 16, color: '#cfc4ca', width: 3 });
 }
 
 /** The match result, drawn over the frozen last frame of the fight. */
@@ -275,7 +280,9 @@ export function drawResults(ctx, app, time) {
   const w = match.matchWinner;
   const winner = match.fighters[w];
   const loser = match.fighters[1 - w];
-  ctx.fillStyle = 'rgba(8,6,14,0.86)';
+  // Only the stage behind the result: the fight itself (HUD, both bodies) is not drawn here.
+  drawStage(ctx, match.stage, time);
+  ctx.fillStyle = 'rgba(8,6,14,0.72)';
   ctx.fillRect(0, 0, VIEW.width, VIEW.height);
   const glow = winner.def.palette.glow;
   const g = ctx.createRadialGradient(320, 520, 20, 320, 520, 360);

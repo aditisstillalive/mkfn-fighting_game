@@ -8,7 +8,10 @@ const GRAVITY = 0.9;
 const FRICTION = 0.8;
 
 /** Which moves a connected (hit or blocked) move may cancel into during its active or recovery frames. */
-const CANCELS = { light: ['heavy', 'special', 'super'], low: ['heavy', 'special', 'super'], heavy: ['special', 'super'], special: ['super'] };
+// Super is checked first, so Heavy + Special pressed together never cancels into a plain heavy.
+// A move may list its own `cancels` instead (Undertow lists none: its wave lands too late to follow).
+// Every route listed combos on hit; the frame data is tuned so the hitstun outlasts the next startup.
+const CANCELS = { light: ['super', 'heavy', 'special'], low: ['super', 'heavy', 'special'], heavy: ['super', 'special'], special: ['super'] };
 
 /** Total standing height from the fighter's proportions. */
 export function standingHeight(def) {
@@ -136,7 +139,9 @@ function tryCancel(fighter, world) {
   const move = currentMove(fighter);
   const pad = fighter.pad;
   if (fighter.moveFrame <= THROW_WINDOW && fighter.grounded) {
-    if (fighter.moveKey === 'light' && pad.buffered('heavy', THROW_WINDOW)) {
+    // Light then heavy, or heavy then light, within the window: either order is a throw.
+    const partner = { light: 'heavy', heavy: 'light' }[fighter.moveKey];
+    if (partner && pad.buffered(partner, THROW_WINDOW) && !pad.buffered('special', THROW_WINDOW + 2)) {
       consumeFor(fighter, 'throw');
       startMove(fighter, 'throw', world);
       return;
@@ -147,7 +152,7 @@ function tryCancel(fighter, world) {
       return;
     }
   }
-  const routes = CANCELS[fighter.moveKey];
+  const routes = move.cancels ?? CANCELS[fighter.moveKey];
   if (!routes || !fighter.connected || fighter.moveFrame < move.startup) return;
   for (const next of routes) {
     if (next === 'super' && !(fighter.meter >= METER_MAX && pad.buffered('heavy') && pad.buffered('special'))) continue;

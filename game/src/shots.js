@@ -41,10 +41,10 @@ function frac(f) {
 function coverScene(app, startMatch, stepFight) {
   const low = (f) => f.y > GROUND_Y - 30;
   const apart = (a, b, lo) => Math.abs(a.x - b.x) > lo && low(a) && low(b);
-  // A heavy blow landing at weapon's length. Seed 4 plays out to Orrin's Anvil Drop catching Wren
+  // A heavy blow landing at weapon's length. Seed 33 plays out to Orrin's Anvil Drop catching Wren
   // as a counter hit; the other seeds are there in case the rules change and it no longer does.
   const tries = [(e, a, b) => e.power >= 80 && apart(a, b, 120)];
-  const seeds = [4, ...Array.from({ length: 40 }, (_, i) => i + 1)];
+  const seeds = [33, ...Array.from({ length: 40 }, (_, i) => i + 1)];
   for (const wanted of tries) {
     for (const seed of seeds) {
       app.mode = 'versus';
@@ -105,16 +105,21 @@ function trainingScene(app, startMatch, stepFight) {
 /** A whole CPU-versus-CPU match on the foundry, played out to its result screen. */
 function resultScene(app, startMatch, stepFight) {
   let firstDone = null;
-  for (let seed = 3; seed < 30; seed += 1) {
+  // Seed 31 plays out to Sable edging Mosse 2-1; the rest are a fallback if the rules move it.
+  const seeds = [31, ...Array.from({ length: 30 }, (_, i) => i + 1)];
+  for (const seed of seeds) {
     app.mode = 'cpu';
-    app.picks = [2, 3];
+    app.picks = [3, 2];
     app.stageIndex = 1;
     startMatch({ quiet: true });
     runUntil(app, stepFight, cpuDrivers(app, seed, 0.8), 30000, () => app.screen === 'results');
     if (app.screen !== 'results') continue;
     if (!firstDone) firstDone = seed;
+    // A close 2-1 match won by P1, where both sides landed real combos and blocked a fair share.
     const w = app.match.wins;
-    if (w[0] + w[1] === 3 && app.match.matchWinner === 0) return;
+    const [p1, p2] = app.match.fighters.map((f) => f.stats);
+    const believable = p1.maxCombo >= 3 && p2.maxCombo >= 2 && p1.hits >= 12 && p2.hits >= 10 && p1.blocked >= 3 && p2.blocked >= 3;
+    if (w[0] + w[1] === 3 && app.match.matchWinner === 0 && believable) return;
   }
   if (firstDone) {
     startMatch({ quiet: true });

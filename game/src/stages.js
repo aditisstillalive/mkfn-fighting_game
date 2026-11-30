@@ -241,7 +241,8 @@ function paintTerrace(ctx) {
 function animateTerrace(ctx, time) {
   const colors = ['#ff8a5c', '#ffd36e', '#ff6ad5', '#7fe0c9'];
   for (let row = 0; row < 2; row += 1) {
-    const y0 = row === 0 ? 120 : 220;
+    // Hung low enough that the fight camera never puts them behind the HUD's names and bars.
+    const y0 = row === 0 ? 310 : 390;
     ctx.strokeStyle = 'rgba(30,24,30,0.9)';
     ctx.lineWidth = 2;
     ctx.beginPath();

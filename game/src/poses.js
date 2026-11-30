@@ -22,7 +22,8 @@ export const POSES = {
   airHit: { t: -52, h: -30, armF: [-70, -36], armB: [-96, -62], legF: [62, 30], legB: [32, 10] },
   down: { t: -96, h: -90, armF: [-120, -150], armB: [-100, -130], legF: [88, 94], legB: [80, 88] },
   getup: { ...CROUCH, t: 34, h: 10 },
-  win: { t: -2, h: -10, armF: [168, 176], armB: [20, 70], legF: [26, 6], legB: [-26, -12], w: 182 },
+  // The weapon is raised out in front, so the arm stays clear of the face and any hat brim.
+  win: { t: -4, h: -8, armF: [100, 124], armB: [20, 70], legF: [26, 6], legB: [-26, -12], w: 166 },
   lose: { t: 44, h: 36, armF: [14, 8], armB: [6, 2], legF: [86, -6], legB: [6, -82] },
   grabWind: { ...IDLE, t: 4, armF: [70, 100], armB: [60, 100] },
   grab: { t: 18, h: 6, armF: [92, 96], armB: [86, 96], legF: [42, 10], legB: [-34, -22] },

@@ -11,7 +11,7 @@ import { createMatch, stepMatch } from './match.js';
 import { createRandom } from './paint.js';
 import { ROSTER } from './roster.js';
 import { drawMatch, drawTrainingHint } from './scene.js';
-import { TITLE_ITEMS, drawHowTo, drawPause, drawResults, drawSelect, drawStageSelect, drawTitle } from './screens.js';
+import { PAUSE_ITEMS, TITLE_ITEMS, drawHowTo, drawPause, drawResults, drawSelect, drawStageSelect, drawTitle } from './screens.js';
 import { STAGES } from './stages.js';
 import { stageShot } from './shots.js';
 import { createViewport } from './viewport.js';
@@ -25,7 +25,7 @@ const seedParam = Number.parseInt(params.get('seed') ?? '', 10);
 const random = createRandom(Number.isInteger(seedParam) ? seedParam : params.get('shot') ? 1 : Date.now());
 
 export const app = {
-  screen: 'title', mode: 'versus', titleIndex: 0, resultIndex: 0,
+  screen: 'title', mode: 'versus', titleIndex: 0, resultIndex: 0, pauseIndex: 0,
   cursor: [0, 1], locked: [false, false], picks: [0, 1], stageIndex: 0,
   match: null, effects: createEffects(random), pads: [createPad(), createPad()],
   cpu: createCpu(random), training: { boxes: true, dummy: 'stand', lastMove: null },
@@ -57,6 +57,10 @@ export const app = {
     startMatch();
   },
   resume() { app.screen = 'fight'; },
+  choosePause(i) {
+    app.pauseIndex = 0;
+    [app.resume, app.toSelect, app.toTitle][i]();
+  },
   rematch() {
     startMatch();
   },
@@ -116,7 +120,7 @@ function handleMenuKey(code) {
   const a = menuAction(code);
   if (code === 'KeyM') { toggleMute(); return; }
   if (app.screen === 'fight') {
-    if (code === 'Escape') { app.screen = 'pause'; return; }
+    if (code === 'Escape') { app.screen = 'pause'; app.pauseIndex = 0; return; }
     if (app.mode === 'training') {
       if (code === 'Tab') app.training.boxes = !app.training.boxes;
       if (code === 'Digit1') app.training.dummy = 'stand';
@@ -154,7 +158,10 @@ function handleMenuKey(code) {
     if (a.action === 'ok') startMatch();
     if (a.action === 'back') { app.screen = 'select'; app.locked = [false, false]; }
   } else if (app.screen === 'pause') {
-    if (a.action === 'back' || a.action === 'ok') app.resume();
+    if (a.action === 'left') app.pauseIndex = (app.pauseIndex + PAUSE_ITEMS.length - 1) % PAUSE_ITEMS.length;
+    if (a.action === 'right') app.pauseIndex = (app.pauseIndex + 1) % PAUSE_ITEMS.length;
+    if (a.action === 'ok') app.choosePause(app.pauseIndex);
+    if (a.action === 'back') app.resume();
   } else if (app.screen === 'results') {
     if (a.action === 'left') app.resultIndex = (app.resultIndex + 2) % 3;
     if (a.action === 'right') app.resultIndex = (app.resultIndex + 1) % 3;
@@ -192,11 +199,11 @@ export function render() {
   else if (app.screen === 'howto') drawHowTo(ctx, app, t);
   else if (app.screen === 'select') drawSelect(ctx, app, t);
   else if (app.screen === 'stage') drawStageSelect(ctx, app, t);
+  else if (app.screen === 'results' && app.match) drawResults(ctx, app, t);
   else if (app.match) {
     drawMatch(ctx, app.match, t, { effects: app.effects, training: app.mode === 'training' && app.training.boxes ? app.training : null });
     if (app.mode === 'training') drawTrainingHint(ctx, app.training);
     if (app.screen === 'pause') drawPause(ctx, app);
-    if (app.screen === 'results') drawResults(ctx, app, t);
   }
   viewport.endFrame();
 }
